@@ -1,0 +1,8 @@
+--- a/date.pc.in
++++ b/date.pc.in
+@@ -10,4 +10,4 @@
+ Version: @CMAKE_PROJECT_VERSION@
+ Requires: @TZ_PC_REQUIRES@
+ Libs: -L${libdir} -ldate-tz -pthread
+-Cflags: -I${includedir} -I${includedir}/date -pthread
++Cflags: -I${includedir} -I${includedir}/date -pthread @TZ_COMPILE_DEFINITIONS@

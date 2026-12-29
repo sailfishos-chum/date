@@ -1,25 +1,13 @@
-# Upstream suggests to pick bugfixes directly from master
-# as they're not planning to tag any more releases
-%global date    20210322
-%global commit  77bd6b92a4f7f6a1bbbc44952e6502a3448376b0
-
-%global shortcommit  %(c=%{commit}; echo ${c:0:7})
-%global gitrel  %{?date:.%{date}git%{shortcommit}}
-%global gitver  %{?date:-%{date}git%{shortcommit}}
-
 Name:           date
-Version:        3.0.0
-Release:        4%{?gitrel}%{?dist}
+Version:        3.0.6
+Release:        1%{?dist}
 Summary:        Date and time library based on the C++11/14/17 <chrono> header
 
 License:        MIT
 URL:            https://github.com/HowardHinnant/date
 Source0:        %{name}-%{version}.tar.gz
-# add pkg-config support to make the package compatible with meson
-# https://github.com/HowardHinnant/date/pull/538
-Patch0:         output-date-pc-for-pkg-config.patch
-
-BuildRequires:  cmake >= 3.7
+Patch0:         pkgconfig-tz-definitions.patch
+BuildRequires:  cmake >= 3.12
 BuildRequires:  gcc-c++
 BuildRequires:  make
 # required for test suite
